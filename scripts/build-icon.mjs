@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import pngToIco from 'png-to-ico';
 
-const svg = await readFile(new URL('../assets/icon.svg', import.meta.url));
+// Единый исходник логотипа для иконок всех платформ.
+const svg = await readFile(new URL('../assets/icon.png', import.meta.url));
 const sizes = [16, 24, 32, 48, 64, 128, 256];
 const pngs = await Promise.all(sizes.map(size => sharp(svg).resize(size, size).png().toBuffer()));
 await mkdir(new URL('../build/', import.meta.url), { recursive: true });

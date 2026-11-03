@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BellRing, Bluetooth, Bold, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, Copy, ExternalLink, Info, Italic,
-  Download, Languages, List, ListOrdered, LockKeyhole, LogOut, Menu, MoonStar, Plus, Quote,
+  Download, Languages, List, ListOrdered, LockKeyhole, LogOut, Menu, Plus, Quote,
   Redo2, RefreshCw, Save, ScanQrCode, Search, Settings2, ShieldCheck, Sparkles, Strikethrough, Trash2, Underline, Undo2, Upload, Wifi, X, EyeOff
 } from 'lucide-react';
 import {
@@ -18,6 +18,7 @@ import { reminderContent } from './reminders';
 import { reminderSettingsView, reminderStartupUpdate } from './reminder-settings';
 import { ReminderDonationOption } from './reminder-donation-option';
 import { findActiveEntryForDate } from './diary-date';
+import appIcon from '../assets/icon.png';
 
 type Screen = 'loading' | 'setup' | 'login' | 'diary';
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -220,7 +221,7 @@ export function App() {
     reminderRoute={reminderRoute} onReminderRouteHandled={() => setReminderRoute(null)} />{importDialog}</>;
 }
 
-function Brand() { return <div className="brand"><span className="brand-mark"><MoonStar size={17} /></span><span>EncryptMe</span></div>; }
+function Brand() { return <div className="brand"><span className="brand-mark"><img src={appIcon} alt="" /></span><span>EncryptMe</span></div>; }
 
 function AuthLanguageSelect() {
   const { preference, setPreference, t } = useI18n();
